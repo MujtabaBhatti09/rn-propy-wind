@@ -8,12 +8,12 @@ Style your views the way you style Tailwind classes — as props — with a toke
 [![npm downloads](https://img.shields.io/npm/dm/rn-propy-wind.svg)](https://www.npmjs.com/package/rn-propy-wind)
 
 ```tsx
-<Box flex1 bg="slate.50" px={4} py={6}>
-  <Box flexRow itemsCenter gap={3} bg="white" rounded="xl" shadow="sm" p={4}>
-    <Box size={10} rounded="full" bg="blue.500" />
+<Box flex1 bg="slate.50" px="4" py="6">
+  <Box flexRow itemsCenter gap="3" bg="white" rounded="xl" shadow="sm" p="4">
+    <Box size="10" rounded="full" bg="blue.500" />
     <Box flex1>
       <Text bold fontSize="base" color="slate.900">Card title</Text>
-      <Text fontSize="sm" color="slate.500" mt={1}>Subtitle text</Text>
+      <Text fontSize="sm" color="slate.500" mt="1">Subtitle text</Text>
     </Box>
   </Box>
 </Box>
@@ -52,7 +52,7 @@ import { Box, Row, Text, TouchableBox } from "rn-propy-wind";
 
 export function ProfileCard() {
   return (
-    <Box bg="white" rounded="2xl" shadow="md" p={5} gap={3}>
+    <Box bg="white" rounded="2xl" shadow="md" p="5" gap="3">
       <Row itemsCenter justifyBetween>
         <Text bold fontSize="lg" color="slate.900">Jane Cooper</Text>
         <Text fontSize="sm" color="slate.400">@janecooper</Text>
@@ -60,7 +60,7 @@ export function ProfileCard() {
 
       <TouchableBox
         bg="blue.600"
-        px={5} py={3}
+        px="5" py="3"
         rounded="lg"
         itemsCenter
         activeOpacity={0.7}
@@ -107,7 +107,7 @@ Typography  fontSize, fontWeight, lineHeight, letterSpacing, fontFamily,
             uppercase, lowercase, capitalize, underline, strikethrough
 ```
 
-Spacing and radius accept either a token (`p={4}` → 16px) or a raw value (`p={"12px"}`, `w={"50%"}`). Colors accept dot-notation tokens (`"blue.500"`) or any raw color string (`"#1e90ff"`).
+Spacing accepts a **string token** (`p="4"` → 16px), a **number of pixels** (`p="4"` → 4px), `"12px"` or a percentage (`w="50%"`). Radius accepts a token (`rounded="xl"`) or a number of pixels. Colors accept dot-notation tokens (`"blue.500"`) or any raw color string (`"#1e90ff"`).
 
 ### Color tokens
 

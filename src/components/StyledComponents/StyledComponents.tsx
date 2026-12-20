@@ -124,7 +124,7 @@ type Shade = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
 export type ColorToken = 'white' | 'black' | 'transparent' | `${Palette}.${Shade}`;
 export type ColorValue = ColorToken | AnyString;
 /** Spacing token (`4` = 16px) or raw `"12px"` / `"50%"`. */
-export type SpacingToken = keyof typeof spacingScale;
+export type SpacingToken = `${keyof typeof spacingScale}`;
 export type SpacingValue = SpacingToken | `${number}px` | `${number}%` | AnyNumber | AnyString;
 export type RadiusToken = keyof typeof radiusScale;
 export type RadiusValue = RadiusToken | `${number}px` | AnyNumber | AnyString;
@@ -374,9 +374,10 @@ function resolveColor(v?: string): string | undefined {
 
 /**
  * Resolves a spacing prop.
- * - number  → used AS-IS as a raw pixel value (scale is bypassed).
- * - string  → looked up against the spacing scale (e.g. "4" → 16).
- * - "auto" / any "%"-suffixed string → passed through unchanged.
+ * - number      → raw pixels (4 → 4 px).
+ * - "4" string  → spacing token (4 × 4 = 16 px).
+ * - "4px"       → raw pixels (4 px).
+ * - "auto" / "50%" → passed through unchanged.
  */
 function sp(v: SpacingValue | undefined): number | string | undefined {
     if (v === undefined) return undefined;
@@ -386,13 +387,14 @@ function sp(v: SpacingValue | undefined): number | string | undefined {
 
     // string → Tailwind scale lookup
     if (v === 'auto' || v.endsWith('%')) return v;   // passthrough
+    if (v.endsWith('px')) return parseFloat(v);       // "4px" → exactly 4 px
     const key = parseFloat(v);
     return Number.isFinite(key) ? (spacing[key] ?? key) : v;
 }
 
 function rr(v: RadiusValue | undefined): number | undefined {
     if (v === undefined) return undefined;
-    return radiusTokens[v] ?? (typeof v === 'number' ? v : undefined);
+    return radiusTokens[v] ?? (typeof v === 'number' ? v : (v.endsWith('px') ? parseFloat(v) : undefined));
 }
 
 function resolveStyle(p: StyleProps): ViewStyle & TextStyle {
