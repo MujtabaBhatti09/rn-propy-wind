@@ -1,7 +1,7 @@
 {
   "name": "rn-propy-wind",
-  "version": "0.1.1",
-  "description": "Tailwind-style utility props for React Native — Box, Row, Col, Text, Pressable, TouchableBox, HighlightBox, GradientButton, BlurBox, and a Reanimated-powered MotionView, all styled via props.",
+  "version": "0.2.0",
+  "description": "Tailwind-style utility props for React Native \u2014 Box, Row, Col, Text, Pressable, TouchableBox, HighlightBox, GradientButton, BlurBox, all styled via props. No Reanimated required (animation lives in rn-propy-motion).",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -37,13 +37,6 @@
     "ui-components",
     "component-library",
     "typescript",
-    "reanimated",
-    "react-native-reanimated",
-    "gesture-handler",
-    "react-native-gesture-handler",
-    "animation",
-    "animations",
-    "motion",
     "gradient",
     "linear-gradient",
     "blur",
@@ -75,21 +68,13 @@
     "@react-native-community/blur": ">=4.0.0",
     "react": ">=18.0.0",
     "react-native": ">=0.70.0",
-    "react-native-gesture-handler": ">=2.0.0",
-    "react-native-linear-gradient": ">=2.6.0",
-    "react-native-reanimated": ">=3.0.0"
+    "react-native-linear-gradient": ">=2.6.0"
   },
   "peerDependenciesMeta": {
-    "react-native-reanimated": {
-      "optional": true
-    },
     "react-native-linear-gradient": {
       "optional": true
     },
     "@react-native-community/blur": {
-      "optional": true
-    },
-    "react-native-gesture-handler": {
       "optional": true
     }
   },
@@ -99,8 +84,6 @@
     "react": "19.2.3",
     "react-native": "0.87.1",
     "react-native-linear-gradient": "^2.8.3",
-    "react-native-reanimated": "^4.6.0",
-    "react-native-gesture-handler": "^3.3.0",
     "tsup": "^8.3.5",
     "typescript": "^5.6.3"
   },
