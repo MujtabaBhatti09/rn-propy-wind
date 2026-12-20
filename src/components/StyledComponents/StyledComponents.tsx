@@ -57,14 +57,15 @@ export const colors = {
 } as const;
 
 /** Spacing scale — base unit 4 px.  spacing[4] = 16, spacing[8] = 32 */
-export const spacing: Record<number, number> = {
+const spacingScale = {
     0: 0, 0.5: 2, 1: 4, 1.5: 6, 2: 8, 2.5: 10, 3: 12, 3.5: 14,
     4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 9: 36, 10: 40, 11: 44,
     12: 48, 14: 56, 16: 64, 20: 80, 24: 96, 28: 112, 32: 128,
     36: 144, 40: 160, 44: 176, 48: 192, 52: 208, 56: 224, 60: 240, 64: 256,
-};
+} as const;
+export const spacing: Record<number, number> = spacingScale;
 
-const fontSizeTokens: Record<string, { fontSize: number; lineHeight: number }> = {
+const fontSizeScale = {
     xs: { fontSize: 12, lineHeight: 16 },
     sm: { fontSize: 14, lineHeight: 20 },
     base: { fontSize: 16, lineHeight: 24 },
@@ -77,9 +78,10 @@ const fontSizeTokens: Record<string, { fontSize: number; lineHeight: number }> =
     '5xl': { fontSize: 48, lineHeight: 52 },
     '6xl': { fontSize: 60, lineHeight: 64 },
     '7xl': { fontSize: 72, lineHeight: 76 },
-};
+} as const;
+const fontSizeTokens: Record<string, { fontSize: number; lineHeight: number }> = fontSizeScale;
 
-const fontWeightTokens: Record<string, TextStyle['fontWeight']> = {
+const fontWeightScale = {
     thin: '100',
     extralight: '200',
     light: '300',
@@ -89,13 +91,15 @@ const fontWeightTokens: Record<string, TextStyle['fontWeight']> = {
     bold: '700',
     extrabold: '800',
     black: '900',
-};
+} as const;
+const fontWeightTokens: Record<string, TextStyle['fontWeight']> = fontWeightScale;
 
-const radiusTokens: Record<string | number, number> = {
+const radiusScale = {
     none: 0, sm: 2, base: 4, md: 6, lg: 8, xl: 12,
     '2xl': 16, '3xl': 24, full: 9999,
     1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24,
-};
+} as const;
+const radiusTokens: Record<string | number, number> = radiusScale;
 
 const shadowTokens: Record<string, ViewStyle> = {
     none: { elevation: 0, shadowColor: '#000', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0, shadowRadius: 0 },
@@ -110,10 +114,23 @@ const shadowTokens: Record<string, ViewStyle> = {
 // PROP TYPES
 // ─────────────────────────────────────────────────────────────────────────────
 
-type SpacingValue = number | string;
-type ColorValue = string;
-type RadiusValue = string | number;
-type ShadowValue = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'none';
+// IntelliSense: literal unions list every token on Ctrl+Space; `(string & {})` / `(number & {})`
+// still accept any raw value without collapsing the suggestions.
+type AnyString = string & {};
+type AnyNumber = number & {};
+type Palette = Exclude<keyof typeof colors, 'white' | 'black' | 'transparent'>;
+type Shade = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
+/** Token like `"blue.500"`, `"white"`, or any raw colour (`"#1e90ff"`, `"rgba(…)"`). */
+export type ColorToken = 'white' | 'black' | 'transparent' | `${Palette}.${Shade}`;
+export type ColorValue = ColorToken | AnyString;
+/** Spacing token (`4` = 16px) or raw `"12px"` / `"50%"`. */
+export type SpacingToken = keyof typeof spacingScale;
+export type SpacingValue = SpacingToken | `${number}px` | `${number}%` | AnyNumber | AnyString;
+export type RadiusToken = keyof typeof radiusScale;
+export type RadiusValue = RadiusToken | `${number}px` | AnyNumber | AnyString;
+export type ShadowValue = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type FontSizeToken = keyof typeof fontSizeScale;
+export type FontWeightToken = keyof typeof fontWeightScale | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
 
 export interface StyleProps {
     // ─── Flex ────────────────────────────────────────────────────────
@@ -302,9 +319,9 @@ export interface StyleProps {
 
     // ─── Typography ──────────────────────────────────────────────────
     /** 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' … '7xl' | number */
-    fontSize?: string | number;
+    fontSize?: FontSizeToken | AnyNumber | AnyString;
     /** 'normal' | 'medium' | 'semibold' | 'bold' | '100'–'900' */
-    fontWeight?: string;
+    fontWeight?: FontWeightToken | AnyString;
     /** lineHeight (px) */
     lineHeight?: number;
     /** letterSpacing */
